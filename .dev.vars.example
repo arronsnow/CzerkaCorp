@@ -1,5 +1,0 @@
-# Copy to .dev.vars for `npm run dev`. .dev.vars is gitignored.
-# Never commit real secrets.
-ADMIN_PASSWORD="pick-your-own-local-dev-password"
-SESSION_SECRET="generate-with-openssl-rand-base64-32"
-DISCORD_CLIENT_SECRET=""

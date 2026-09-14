@@ -1,13 +1,11 @@
 /* ------------------------------------------------------------------
    CZERKA_DEFAULTS — every word on the site.
 
-   These are the fallbacks. Anything saved through the admin panel is
-   stored in Cloudflare KV and layered on top of this at page load, so
-   this file is your safety net: if KV is empty, wiped, or unreachable,
-   the site still renders exactly as written here.
+   This file IS the site's copy. index.html renders from it and holds
+   no text of its own, so changing a string here changes the page.
 
-   You can edit this file directly too. Committing a change here moves
-   the baseline; the admin panel moves the live override.
+   Edit it on github.com (open the file, click the pencil, commit) and
+   GitHub Actions republishes in about a minute. No build step.
    ------------------------------------------------------------------ */
 window.CZERKA_DEFAULTS = {
 

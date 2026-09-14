@@ -2,11 +2,5 @@
   "name": "czerkacorp",
   "version": "1.0.0",
   "private": true,
-  "description": "Czerka Corporation — SWG guild site with admin panel",
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "tail": "wrangler tail"
-  },
-  "devDependencies": { "wrangler": "^4.0.0" }
+  "description": "Czerka Corporation — SWG guild site (static, GitHub Pages)"
 }

@@ -5,16 +5,12 @@ GitHub Pages, with all copy in one editable file.
 
 ```
 public/
-  index.html      the site — renders from content, no hardcoded copy
+  index.html      the site — renders from content.js, no hardcoded copy
   content.js      ALL site copy — this is the file you edit
   CNAME           tells GitHub Pages the custom domain
-  admin.html      admin panel — inactive on static hosting (see §6)
-  members.html    Discord-gated member area — inactive on static hosting
   favicon.png
-worker/index.js   Cloudflare Worker — only used if you do the §6 upgrade
 brand/            Discord icon, banner, splash, logo, credit glyph
 extras/           the forum mockup, parked (see §7)
-wrangler.toml     Worker config — only used for the §6 upgrade
 ```
 
 The forum is your existing ProBoards at
@@ -105,14 +101,13 @@ never edit HTML to change words.
 
 ## 4. How content flows
 
-1. `content.js` ships with the site and holds every string
-2. The page renders those immediately — no blank flash
-3. It then tries `/api/content`. On static hosting nothing answers, the fetch
-   returns 404, and the code ignores it silently and keeps the defaults
+`content.js` defines `window.CZERKA_DEFAULTS`, one object holding every string
+on the site. `index.html` loads it, then `render()` walks the DOM filling each
+`data-c="some.key"` element from it.
 
-That third step is why the Worker is optional. `public/index.html` guards the
-response with `r.ok ? r.json() : null`, so a missing API is a no-op rather than
-an error. Nothing in the browser console, nothing visible to a visitor.
+There is no database, no API, and no build step. The file you edit is the file
+the browser downloads. That's the whole reason this runs on free static hosting
+and needs nothing else.
 
 ---
 
@@ -131,24 +126,20 @@ an error. Nothing in the browser console, nothing visible to a visitor.
 
 ---
 
-## 6. Optional: the admin panel
+## 6. What this site deliberately doesn't do
 
-`admin.html` and `members.html` are still in the repo but **do nothing on static
-hosting**. Both need a server: the admin panel checks a password and writes
-saved content, and the member area verifies Discord roles. GitHub Pages serves
-files and nothing else.
+There's no login, no database, and no server — so there's nothing to patch, no
+credentials to leak, and no bill that can surprise you. A static site is the
+right shape for a guild page that a handful of people edit occasionally.
 
-They're kept because `worker/index.js` is complete and tested. If you later want
-browser-based editing — changing the site with no git — that means deploying the
-Cloudflare Worker in this repo, which requires moving both domains' nameservers
-from Porkbun to Cloudflare, since a Worker custom domain only binds to a zone
-Cloudflare hosts.
+An earlier version carried a Cloudflare Worker with a password-protected admin
+panel and a Discord-role-gated member area. Both were removed in favour of
+editing `content.js` on github.com, which does the same job with one less
+service to run.
 
-The trade is browser editing in exchange for a second service in the stack. Not
-worth it unless someone who won't touch git needs to edit the site.
-
-If you never want that, delete `worker/`, `wrangler.toml`, `public/admin.html`,
-`public/members.html`, and the triple-click handler near `index.html:780`.
+If you ever genuinely need role-gated content, that requires a real backend —
+checking someone's Discord roles needs a secret, and a secret can't live in a
+public page. It's in the git history: `git log --diff-filter=D --name-only`.
 
 ---
 
