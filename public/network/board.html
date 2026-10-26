@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board console — Czerka Network</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/czerka.css">
+<link rel="stylesheet" href="../assets/pages/board.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="wrap bc">
+  <div class="bc__head">
+    <div>
+      <p class="eyebrow" data-c="boardConsole.eyebrow"></p>
+      <h1 class="h1" data-c="boardConsole.heading" data-aure-sub></h1>
+    </div>
+    <p class="meta bc__who" id="who"></p>
+  </div>
+
+  <div id="gate" role="status"></div>
+
+  <section id="queue" hidden aria-labelledby="queue-title">
+    <h2 class="vh" id="queue-title" data-c="boardConsole.heading"></h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel" aria-busy="true"></div>
+  </section>
+  <p class="vh" id="live" role="status" aria-live="polite"></p>
+</main>
+
+<dialog class="dialog bc-dlg" id="dlg" aria-labelledby="dlg-title">
+  <form method="dialog" id="dlg-form" novalidate>
+    <div class="dialog__hd">
+      <div>
+        <p class="eyebrow" data-c="boardConsole.dialog.eyebrow"></p>
+        <h2 class="h2 bc-dlg__title" id="dlg-title"></h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+    </div>
+    <div class="dialog__bd" id="dlg-body"></div>
+    <div class="dialog__ft" id="dlg-foot"></div>
+  </form>
+</dialog>
+
+<div id="site-footer"></div>
+
+<script src="../content.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/pages/board.js"></script>
+</body>
+</html>
