@@ -314,12 +314,15 @@ async function createDossier(env, viewer, app, mentorId, rank) {
     ).bind(app.discord_id, app.discord_handle || app.applicant_name, app.applicant_name, rank, app.primary_division,
       app.other_divisions, mentorId, app.timezone, now).first();
     memberId = row.id;
-    // Primary character from the form; skipped silently if that name is already claimed on the server.
-    await env.DB.prepare(
-      `INSERT INTO characters (member_id, game, server, name, species, professions, faction, is_primary)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 1) ON CONFLICT DO NOTHING`
-    ).bind(memberId, app.game, app.server, app.character_name, app.species, app.professions, app.faction).run();
   }
+  // Character from the form, also for members who already signed in. Primary only if they have none;
+  // skipped silently if the name is already claimed or they are at the 20-character cap.
+  await env.DB.prepare(
+    `INSERT INTO characters (member_id, game, server, name, species, professions, faction, is_primary)
+     SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, NOT EXISTS (SELECT 1 FROM characters WHERE member_id = ?1 AND is_primary = 1)
+     WHERE (SELECT COUNT(*) FROM characters WHERE member_id = ?1) < 20
+     ON CONFLICT DO NOTHING`
+  ).bind(memberId, app.game, app.server, app.character_name, app.species, app.professions, app.faction).run();
   await env.DB.prepare("UPDATE applications SET member_id = ? WHERE id = ?").bind(memberId, app.id).run();
   await audit(env, viewer, "dossier.create", "member", memberId, { applicationId: app.id, status });
   return { status, memberId, reason: null };

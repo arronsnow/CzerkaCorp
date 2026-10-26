@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../src/index.js";
 import { safeNext, devLoginEnabled, csrfOk, requireRole, mapDiscordRoles, sessionCookie, csrfCookie } from "../src/auth.js";
-import { parseCookies, serializeCookie } from "../src/lib/http.js";
+import { parseCookies, serializeCookie, readJson } from "../src/lib/http.js";
 import { match, compile } from "../src/lib/router.js";
 import { hmacHex, safeEqual, randomToken } from "../src/lib/crypto.js";
 
@@ -128,6 +128,18 @@ test("non-GET without CSRF → 403; unknown → 404; oversize → 413", async ()
   assert.equal(res.status, 404);
   res = await call("https://api.czerkacorp.org/api/applications", { method: "POST", headers: { "Content-Length": "20000" }, body: "x".repeat(20000) });
   assert.equal(res.status, 413);
+});
+
+test("readJson stops a streamed body without Content-Length at 16 KB", async () => {
+  let pulled = 0, cancelled = false;
+  const body = new ReadableStream({
+    pull(c) { pulled++; c.enqueue(new Uint8Array(4096).fill(32)); }, // endless whitespace
+    cancel() { cancelled = true; },
+  });
+  const req = new Request("https://x/", { method: "POST", body, duplex: "half" });
+  await assert.rejects(readJson(req), (e) => e.status === 413);
+  assert.ok(cancelled && pulled <= 6);
+  assert.deepEqual(await readJson(new Request("https://x/", { method: "POST", body: '{"a":"é"}' })), { a: "é" });
 });
 
 test("dev-login is 404 on production hosts even with DEV_AUTH=1", async () => {

@@ -380,9 +380,9 @@ async function updateOrder(request, env, _ctx, viewer, params) {
   const order = await loadOrder(env, id);
   const change = orderTransition(order, viewer.member.id, body.status);
   const sets = Object.keys(change).map((k) => `${k} = ?`).join(", ");
-  // Guard on the status we read so a concurrent change is not overwritten.
-  const res = await env.DB.prepare(`UPDATE member_orders SET ${sets}, updated_at = ? WHERE id = ? AND status = ?`)
-    .bind(...Object.values(change), isoNow(), id, order.status).run();
+  // Guard on the status and claimant we read, so a release-and-reclaim in between is not overwritten.
+  const res = await env.DB.prepare(`UPDATE member_orders SET ${sets}, updated_at = ? WHERE id = ? AND status = ? AND claimed_by IS ?`)
+    .bind(...Object.values(change), isoNow(), id, order.status, order.claimed_by).run();
   if (!res.meta.changes) throw new HttpError(409, "CONFLICT", "Order changed; reload and try again.");
   return json(orderOut(await loadOrder(env, id), viewer.member.id));
 }
