@@ -139,7 +139,7 @@
     // in-page links: close first so the page can scroll
     sheet.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => close(false)));
     // growing past the breakpoint with the sheet open
-    matchMedia("(min-width:1101px)").addEventListener("change", e => { if (e.matches) close(false); });
+    matchMedia("(min-width:1231px)").addEventListener("change", e => { if (e.matches) close(false); });
   }
 
   /* homepage: underline the nav item for the section in view */

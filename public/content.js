@@ -341,10 +341,11 @@ window.CZERKA_DEFAULTS = {
 
   /* Czerka Network — shared by network/*.html, personnel.html, dossier*.html.
      apiBase: same origin on localhost (wrangler dev), the API host in production.
-     enabled: false until the API is deployed; pages show "Network unavailable"
-     and the header skips the sign-in check, so no failed requests are made. */
+     enabled: false in production until the API is deployed; pages show "Network unavailable"
+     and the header skips the sign-in check, so no failed requests are made.
+     Always on for localhost, where `npm run dev` serves the API. */
   network: {
-    enabled: false,
+    enabled: /^(localhost|127\.0\.0\.1)$/.test(location.hostname),
     apiBase: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "" : "https://api.czerkacorp.org",
     name: "Czerka Network",
     unavailable: "Network unavailable",

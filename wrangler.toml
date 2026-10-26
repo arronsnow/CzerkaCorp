@@ -51,3 +51,6 @@ DISCORD_ROLE_LEAD = ""
 DISCORD_ROLE_DIRECTOR = ""
 # Optional: acquisitions:ID,security:ID,logistics:ID,prospecting:ID,frontier_ops:ID
 DISCORD_DIVISION_ROLES = ""
+# Allow-list (ADR-007): the only role ids a board approval may grant, at most two (member + one division).
+# Empty means approvals never grant roles (audited as "skipped", reason NOT_ALLOWED).
+APPROVE_ROLE_IDS = ""

@@ -66,6 +66,13 @@ npm test            # Worker test suites (node:test + node:sqlite, no network)
 npm run dev:static  # pages only, no API, no dependencies
 ```
 
+**End-to-end checks** (against a running `npm run dev`; they write test rows to the
+local D1). `node tests/e2e/api.mjs` needs nothing extra. `tests/e2e/browser.mjs`
+(every page at 4 viewports, plus the sign-in, op, dossier, enlist→approve and Aurebesh
+flows) needs Playwright, which is not a project dependency: run
+`npx -y playwright@1.64.1 install chromium` once, then
+`NODE_PATH=<npx cache>/node_modules node tests/e2e/browser.mjs`.
+
 `npm run dev` does, in order:
 
 1. Creates `.dev.vars` from `.dev.vars.example` if it is missing (gitignored),
@@ -161,7 +168,9 @@ At <https://discord.com/developers/applications> → **New Application**:
 - With Developer Mode on, right-click to copy the server ID and role IDs into
   `wrangler.toml`: `DISCORD_GUILD_ID`, `DISCORD_ROLE_APPLICANT`,
   `DISCORD_ROLE_MEMBER`, `DISCORD_ROLE_LEAD`, `DISCORD_ROLE_DIRECTOR`, and
-  optionally `DISCORD_DIVISION_ROLES`.
+  optionally `DISCORD_DIVISION_ROLES`. Then list the member role ID and the
+  division role ID approvals may grant in `APPROVE_ROLE_IDS` (at most two);
+  while it is empty, approvals grant no roles.
 
 ### 4.4 Worker secrets (once, from your machine)
 

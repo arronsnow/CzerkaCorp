@@ -106,7 +106,7 @@ Character input (POST/PUT) = same fields minus `id`, `createdAt`, `updatedAt`. R
 ## System
 
 ### `GET /api/health` — anonymous
-`200 { "ok": true, "db": true, "time": "2026-10-25T21:40:00Z" }`. If the D1 probe (`SELECT 1`) fails: `503 { "ok": false, "db": false, "time": "…" }`. No env or version data.
+`200 { "ok": true, "db": true, "time": "2026-10-25T21:40:00Z" }`. If the D1 probe (`SELECT 1`) fails: `503 { "ok": false, "db": false, "time": "…" }`. No env or version data, except `"devLogin": true` when dev-login is enabled (localhost + `DEV_AUTH=1` only).
 
 ## Auth — `worker/src/auth.js`
 
@@ -171,7 +171,7 @@ Not member-editable: `rank`, `title`, `role`, `mentor`, `joinedAt` (`422 not_all
 `{ "data": [Character] }`, primary first, then by `createdAt`.
 
 ### `POST /api/me/characters` — guest
-Body: character input. `201` with Character. First character becomes primary automatically. `isPrimary: true` demotes the existing primary (same batch). Name already claimed on that game+server → `409 NAME_TAKEN`. Max 20 characters per member → `422`.
+Body: character input. `201` with Character. First character becomes primary automatically. `isPrimary: true` demotes the existing primary (same batch). Name already claimed on that game+server → `409 NAME_TAKEN`; the caller already lists that name for the game → `409 duplicate_character`. Max 20 characters per member → `422`.
 
 ### `PUT /api/me/characters/:id` — guest (owner)
 Partial character input. `200` with Character. Not owner → `404`. `NAME_TAKEN` as above. `isPrimary: false` on the primary is `422` (promote another instead).

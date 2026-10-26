@@ -115,6 +115,7 @@ Each `DISCORD_ROLE_*` var is a comma-separated list of role IDs; the highest mat
 | `DISCORD_GUILD_ID` | var | |
 | `DISCORD_ROLE_APPLICANT`, `DISCORD_ROLE_MEMBER`, `DISCORD_ROLE_LEAD`, `DISCORD_ROLE_DIRECTOR` | var | comma-separated role IDs |
 | `DISCORD_DIVISION_ROLES` | var | `acquisitions:ID,security:ID,logistics:ID,prospecting:ID,frontier_ops:ID` (optional) |
+| `APPROVE_ROLE_IDS` | var | the only role IDs an approval may grant, at most two; empty = no grants |
 | `SESSION_PEPPER` | **secret** | ≥32 random bytes; rotating it signs everyone out |
 | `APP_URL` | var | `https://czerkacorp.org` (dev: `http://localhost:8787`) |
 | `API_URL` | var | `https://api.czerkacorp.org` (dev: `http://localhost:8787`) |

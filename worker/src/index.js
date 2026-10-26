@@ -4,16 +4,17 @@
 import { HttpError, json, errorResponse, parseCookies, isLocalHost, isoNow, MAX_BODY_BYTES } from "./lib/http.js";
 import { match } from "./lib/router.js";
 import { randomToken } from "./lib/crypto.js";
-import { routes as authRoutes, getSession, requireRole, csrfOk, csrfCookie } from "./auth.js";
+import { routes as authRoutes, getSession, requireRole, csrfOk, csrfCookie, devLoginEnabled } from "./auth.js";
 import { routes as memberRoutes } from "./routes/members.js";
 import { routes as opsRoutes } from "./routes/ops.js";
 import { routes as boardRoutes } from "./routes/board.js";
 
-async function health(_request, env) {
+async function health(request, env) {
   const time = isoNow();
   try {
     await env.DB.prepare("SELECT 1").first();
-    return json({ ok: true, db: true, time });
+    // devLogin lets the local sign-in page show the dev form without probing (and logging) a failed POST.
+    return json({ ok: true, db: true, time, ...(devLoginEnabled(env, new URL(request.url)) && { devLogin: true }) });
   } catch (err) {
     console.error("health: db probe failed:", err.message);
     return json({ ok: false, db: false, time }, 503);

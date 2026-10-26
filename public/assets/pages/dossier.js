@@ -432,6 +432,7 @@
         if (e.code === "UNAUTHENTICATED") return toSignIn();
         const s = {};
         if (e.code === "NAME_TAKEN") s.name = fmt(T.nameTaken, { server: gameLabel(b) });
+        else if (e.code === "duplicate_character") s.name = e.message;
         else if (e.code === "VALIDATION_ERROR" && e.details && Object.keys(e.details).length) {
           for (const [k, r] of Object.entries(e.details)) {
             const key = main.querySelector(`[data-f="${k}"]`) ? k : "_";
