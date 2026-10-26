@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit your dossier — Czerka Corporation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/czerka.css">
+<link rel="stylesheet" href="assets/pages/dossier.css">
+</head>
+<body data-page="dossier-edit">
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="ded">
+  <nav class="ded__nav" aria-labelledby="ded-title">
+    <p class="eyebrow" id="ded-eyebrow"></p>
+    <h1 class="ded__title" id="ded-title"></h1>
+    <ul class="ded__navlist" id="ded-nav"></ul>
+  </nav>
+
+  <section class="ded__main" aria-labelledby="sec-title">
+    <div id="ded-section" aria-busy="true"><div class="skeleton dos__sk"></div></div>
+    <div class="sticky-bar ded__bar" id="bar" hidden>
+      <p class="ded__bar-msg" id="bar-msg" role="status"></p>
+      <div class="ded__bar-btns">
+        <button type="button" class="btn btn--ghost btn--sm" id="discard"></button>
+        <button type="button" class="btn btn--primary btn--sm" id="save"></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="ded__aside" id="privacy" tabindex="-1" aria-labelledby="pv-title"></aside>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages/dossier.js"></script>
+</body>
+</html>
