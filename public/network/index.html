@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in — Czerka Network</title>
+<meta name="description" content="Sign in to the Czerka Network with Discord: operations sign-ups, personnel dossiers and employee notices.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/czerka.css">
+<link rel="stylesheet" href="../assets/pages/network.css">
+</head>
+<body class="net-signin">
+<a class="skip" href="#signin" data-c="nav.skip"></a>
+<div class="band" aria-hidden="true"></div>
+
+<main id="main" class="si">
+  <section class="si__stage" aria-labelledby="si-title">
+    <a class="mark si__mark" data-page="index.html" aria-label="Czerka Corporation, public site">
+      <img src="../assets/czerka-mark.png" alt="" width="387" height="258">
+      <span><span class="mark__name" data-c="network.name"></span>
+      <span class="si__mark-aure" aria-hidden="true" data-c="network.name"></span></span>
+    </a>
+
+    <div class="si__holo" aria-hidden="true">
+      <img src="../assets/art/handshake-holo.svg" alt="" width="600" height="600">
+      <span class="si__holo-label" data-c="network.signin.handshake"></span>
+    </div>
+
+    <div class="si__copy">
+      <h1 class="si__title" id="si-title">
+        <span data-c="network.signin.title1"></span>
+        <span data-c="network.signin.title2"></span>
+        <em data-c="network.signin.title3"></em>
+      </h1>
+      <p class="si__lede" data-c="network.signin.lede"></p>
+      <ul class="si__term" id="si-term" aria-label="Connection status"></ul>
+    </div>
+  </section>
+
+  <section class="si__panel" id="signin" tabindex="-1" aria-labelledby="si-heading">
+    <p class="eyebrow" data-c="network.signin.eyebrow"></p>
+    <h2 class="si__heading" id="si-heading" data-c="network.signin.heading"></h2>
+    <p class="si__body" data-c="network.signin.body"></p>
+
+    <div id="si-alert" role="alert"></div>
+
+    <a class="btn btn--discord btn--lg btn--block si__cta" id="si-discord" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+      <span data-c="network.signin.cta"></span>
+    </a>
+
+    <ul class="si__scopes" id="si-scopes"></ul>
+
+    <form class="si__dev" id="si-dev" hidden>
+      <p class="si__dev-tag">DEV-ONLY · localhost · not available in production</p>
+      <label class="label" for="si-dev-role">Sign in as role</label>
+      <div class="si__dev-row">
+        <select class="select" id="si-dev-role">
+          <option value="guest">Guest</option>
+          <option value="applicant">Applicant</option>
+          <option value="member" selected>Member</option>
+          <option value="lead">Lead</option>
+          <option value="director">Director</option>
+        </select>
+        <button class="btn btn--ghost" type="submit">Dev sign-in</button>
+      </div>
+    </form>
+
+    <div class="si__foot">
+      <p><span data-c="network.signin.notMember"></span> <a class="link" data-page="enlist.html" data-c="network.signin.notMemberCta"></a></p>
+      <p><span data-c="network.signin.justLooking"></span> <a class="link" data-page="index.html" data-c="network.signin.justLookingCta"></a></p>
+      <p class="si__fine" data-c="network.signin.fineprint"></p>
+    </div>
+  </section>
+</main>
+
+<script src="../content.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/pages/network.js"></script>
+</body>
+</html>
