@@ -2,8 +2,8 @@
    Czerka Network — network/index.html (sign-in) and network/dashboard.html.
 
    Sign-in: Discord OAuth is the only way in (GET /api/auth/login). On
-   localhost, a DEV-ONLY role sign-in appears when POST /api/auth/dev-login
-   answers 422 to an empty body (the route 404s everywhere else).
+   localhost, a DEV-ONLY role sign-in appears when GET /api/health reports
+   devLogin: true (POST /api/auth/dev-login 404s everywhere else).
    Dashboard: GET /api/me, then dossier, ops (this + next week), notices,
    service record and (member+) orders. 401 -> sign-in. Unreachable API ->
    an honest offline state. Every mutation goes through CzerkaAPI (CSRF).
@@ -14,8 +14,7 @@
   const API = window.CzerkaAPI;
   const N = C.network || {}, D = C.dossier || {};
   const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  // shortcut: network.enabled is false until the Worker ships; localhost still talks to `wrangler dev`.
-  const live = !!API && (N.enabled || local);
+  const live = !!API && N.enabled; // content.js turns this on for localhost
   const $ = id => document.getElementById(id);
 
   // shortcut: dashboard strings content.js doesn't carry yet; network.dashboard overrides them.
@@ -107,8 +106,8 @@
     document.addEventListener("click", e => { if (e.target.id === "si-retry") { alertBox(""); check(); } });
 
     function devProbe() {
-      API.post("/api/auth/dev-login", {}).catch(e => {
-        if (e.code !== "VALIDATION_ERROR") return; // 404 = dev login off
+      API.get("/api/health").then(h => {
+        if (!h || !h.devLogin) return;
         const f = $("si-dev");
         f.hidden = false;
         f.onsubmit = ev => {
@@ -117,7 +116,7 @@
             .then(() => location.replace("dashboard.html"))
             .catch(x => alertBox(fmt(T.failed, { msg: errMsg(x) })));
         };
-      });
+      }).catch(() => {});
     }
   }
 

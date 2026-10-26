@@ -137,6 +137,13 @@ test("dev-login is 404 on production hosts even with DEV_AUTH=1", async () => {
   assert.equal(res.status, 404);
 });
 
+test("health advertises dev login only where dev-login works", async () => {
+  const dev = { ...env, DEV_AUTH: "1" };
+  assert.equal((await (await worker.fetch(new Request("http://localhost:8788/api/health"), dev, {})).json()).devLogin, true);
+  assert.equal("devLogin" in await (await worker.fetch(new Request("https://api.czerkacorp.org/api/health"), dev, {})).json(), false);
+  assert.equal("devLogin" in await (await worker.fetch(new Request("http://localhost:8788/api/health"), env, {})).json(), false);
+});
+
 test("GET /api/me issues a csrf cookie; signed-out guest route → 401", async () => {
   const me = await call("http://localhost:8788/api/me");
   assert.match(me.headers.get("Set-Cookie") || "", /cz_csrf=/);

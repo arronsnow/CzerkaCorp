@@ -19,7 +19,7 @@
 .seg__btn[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
 
 /* week grid; .wk--list stacks days as rows */
-.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);overflow-x:auto}
+.wk{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(108px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);overflow-x:auto}
 .wk__day{background:var(--hull);display:flex;flex-direction:column;min-height:520px;
   background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 74px;background-position:0 58px}
 .wk__day[aria-current="date"]{box-shadow:inset 0 3px 0 var(--trim)}
