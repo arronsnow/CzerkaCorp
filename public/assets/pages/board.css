@@ -1,0 +1,48 @@
+/* network/board.html — board console (applications queue + decision dialog) */
+.bc{padding-block:var(--s-10) var(--section-y)}
+.bc__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-4);flex-wrap:wrap;margin-bottom:var(--s-6)}
+.bc__head .h1{margin-bottom:0}
+.bc__who{margin:0 0 var(--s-2)}
+.bc__gate,.bc__empty{margin-block:var(--s-8)}
+
+.bc__table{margin-top:var(--s-4)}
+.bc__table th:first-child,.bc__table td:first-child{padding-left:var(--s-4)}
+.bc__table td{vertical-align:middle}
+.bc__name{display:block;font-family:var(--body);font-size:1rem;color:var(--bone)}
+.bc__sub{display:block;font-family:var(--body);font-size:.84rem;color:var(--sage-lt);margin-top:.15rem}
+.bc__body{font-family:var(--body);font-size:.95rem;color:var(--bone-2)}
+.bc__act{text-align:right;white-space:nowrap}
+@media(max-width:700px){
+  .bc__table th:first-child,.bc__table td:first-child{padding-left:0}
+  .bc__act{text-align:left;padding-top:var(--s-3)!important}
+}
+
+/* dialog */
+.bc-dlg__title{font-size:clamp(1.8rem,4vw,2.6rem);margin:0}
+.bc-dlg__who{display:flex;gap:var(--s-4);align-items:center;padding:var(--s-4);background:var(--void-2);margin-bottom:var(--s-5)}
+.bc-dlg__name{margin:0;font-weight:600;font-size:1.05rem}
+.bc-dlg__name .bc__sub{display:inline;font-weight:400}
+.bc-dlg__meta{margin:.2rem 0 0;font-size:.88rem;color:var(--gold-dim)}
+.bc-dlg__about{margin:var(--s-2) 0 0;font-size:.88rem;color:var(--bone-2)}
+.bc-dlg .field{margin-bottom:var(--s-4)}
+.bc-dlg__checks{margin-bottom:var(--s-4)}
+.bc-dlg__check{border-bottom:1px solid var(--line);padding-block:var(--s-4)}
+.bc-dlg__check small{color:var(--gold-dim)}
+.bc-dlg__check:has(input:disabled){cursor:not-allowed;opacity:.7}
+.bc-dlg__dm-l{margin-top:var(--s-4)}
+.bc-dlg__dm{margin:0;padding:var(--s-4) var(--s-5);border-left:3px solid var(--amber);background:var(--void-2);line-height:1.6;font-size:.95rem}
+.bc-dlg__copy{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin:var(--s-3) 0 0}
+.bc-dlg__copy .hint{margin:0}
+.bc-dlg__err{margin-bottom:var(--s-4)}
+.bc-dlg__err > span{font-weight:700;color:var(--danger)}
+.bc-dlg__err:focus{outline:0;box-shadow:var(--focus)}
+.bc-dlg [aria-busy="true"]{cursor:progress}
+
+.bc-res{list-style:none;margin:0 0 var(--s-4);padding:0}
+.bc-res__row{display:flex;gap:var(--s-3);align-items:baseline;padding:var(--s-3) 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.bc-res__row .tag{flex:none;min-width:5.5rem;justify-content:center}
+
+@media(max-width:620px){
+  .dialog__ft .hint{flex-basis:100%;margin:0 0 var(--s-2)}
+  .dialog__ft .btn{flex:1 1 auto}
+}
