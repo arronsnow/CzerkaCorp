@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enlist — Form CZ-114 · Czerka Corporation</title>
+<meta name="description" content="Apply to Czerka Corporation, a neutral player association on SWG Restoration. Four short steps; a director reads every application.">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/czerka.css">
+<link rel="stylesheet" href="assets/pages/enlist.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="enl">
+  <div class="wrap enl__grid">
+
+    <!-- ============ INTRO ============ -->
+    <div class="enl__intro">
+      <p class="eyebrow"><span data-c="enlist.page.eyebrow"></span><span class="enl__aure" aria-hidden="true">cz-114</span></p>
+      <h1 class="enl__title" data-c="enlist.page.heading"></h1>
+      <p class="lede" data-c="enlist.page.lede"></p>
+      <div class="enl__notes" id="notes"></div>
+    </div>
+
+    <!-- ============ FORM CZ-114 ============ -->
+    <section class="form doc on-paper enl__doc" aria-labelledby="form-title">
+      <div class="doc__hd">
+        <h2 id="form-title" data-c="enlist.page.formTitle"></h2>
+        <p class="meta enl__meta"><span data-c="enlist.page.formMeta"></span><span id="draft-state"></span></p>
+      </div>
+
+      <div id="apply">
+        <nav aria-label="Application progress">
+          <p class="vh" id="step-count" aria-live="polite"></p>
+          <ol class="enl__steps" id="steps"></ol>
+        </nav>
+
+        <form id="cz114" novalidate>
+          <!-- honeypot: real people never see or fill this (docs/api.md) -->
+          <div class="enl__hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="doc__bd">
+            <div class="enl__alert" id="err-summary" role="alert"></div>
+
+            <!-- step 1: identity -->
+            <section class="enl__step" data-step="0" aria-labelledby="h-0">
+              <h3 class="enl__h" id="h-0" tabindex="-1" data-c="enlist.page.steps.0.heading"></h3>
+              <p class="enl__lede" data-c="enlist.page.steps.0.lede"></p>
+              <div class="row2">
+                <div class="field" data-field="characterName">
+                  <label for="f-characterName"><span data-c="enlist.page.fields.characterName"></span> <small>(<span data-c="enlist.page.required"></span>)</small></label>
+                  <input class="input" id="f-characterName" name="characterName" type="text" maxlength="40" autocomplete="off" required>
+                </div>
+                <div class="field" data-field="discordHandle">
+                  <label for="f-discordHandle"><span data-c="enlist.page.fields.discordHandle"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></label>
+                  <input class="input" id="f-discordHandle" name="discordHandle" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <fieldset class="field" data-field="experience">
+                <legend><span data-c="enlist.page.fields.experience"></span> <small>(<span data-c="enlist.page.required"></span>)</small></legend>
+                <div class="chips" data-options="experience" data-type="radio"></div>
+              </fieldset>
+            </section>
+
+            <!-- step 2: character -->
+            <section class="enl__step" data-step="1" aria-labelledby="h-1" hidden>
+              <h3 class="enl__h" id="h-1" tabindex="-1" data-c="enlist.page.steps.1.heading"></h3>
+              <p class="enl__lede" data-c="enlist.page.steps.1.lede"></p>
+              <div class="row2">
+                <div class="field" data-field="species">
+                  <label for="f-species"><span data-c="enlist.page.fields.species"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></label>
+                  <input class="input" id="f-species" name="species" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Zabrak">
+                </div>
+                <div class="field" data-field="professions">
+                  <label for="f-profession"><span data-c="enlist.page.fields.profession"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></label>
+                  <input class="input" id="f-profession" name="profession" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Rifleman / Architect">
+                </div>
+              </div>
+              <div class="row2">
+                <fieldset class="field" data-field="faction">
+                  <legend><span data-c="enlist.page.fields.faction"></span> <small>(<span data-c="enlist.page.required"></span>)</small></legend>
+                  <div class="chips" data-options="factions" data-type="radio" data-name="faction"></div>
+                </fieldset>
+                <div class="field" data-field="timezone">
+                  <label for="f-timezone"><span data-c="enlist.page.fields.timezone"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></label>
+                  <select class="select" id="f-timezone" name="timezone"></select>
+                </div>
+              </div>
+            </section>
+
+            <!-- step 3: divisions -->
+            <section class="enl__step" data-step="2" aria-labelledby="h-2" hidden>
+              <h3 class="enl__h" id="h-2" tabindex="-1" data-c="enlist.page.steps.2.heading"></h3>
+              <p class="enl__lede" data-c="enlist.page.steps.2.lede"></p>
+              <fieldset class="field" data-field="primaryDivision">
+                <legend><span data-c="enlist.page.fields.primaryDivision"></span> <small>(<span data-c="enlist.page.required"></span>)</small></legend>
+                <div class="enl__divs" id="divs"></div>
+              </fieldset>
+              <div class="row2">
+                <fieldset class="field" data-field="otherDivisions">
+                  <legend><span data-c="enlist.page.fields.otherDivisions"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></legend>
+                  <div class="chips" id="others"></div>
+                </fieldset>
+                <fieldset class="field" data-field="availability">
+                  <legend><span data-c="enlist.page.fields.availability"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></legend>
+                  <div class="chips" data-options="availability" data-type="checkbox"></div>
+                </fieldset>
+              </div>
+            </section>
+
+            <!-- step 4: review & send -->
+            <section class="enl__step" data-step="3" aria-labelledby="h-3" hidden>
+              <h3 class="enl__h" id="h-3" tabindex="-1" data-c="enlist.page.steps.3.heading"></h3>
+              <p class="enl__lede" data-c="enlist.page.steps.3.lede"></p>
+              <dl class="enl__review" id="review"></dl>
+              <div class="field" data-field="about">
+                <label for="f-about"><span data-c="enlist.page.fields.about"></span> <small>(<span data-c="enlist.page.optional"></span>)</small></label>
+                <textarea class="textarea" id="f-about" name="about" maxlength="1000"></textarea>
+              </div>
+            </section>
+          </div>
+
+          <div class="enl__ft">
+            <button class="btn btn--paper btn--sm" type="button" id="back"><span aria-hidden="true">←</span> <span data-c="enlist.page.back"></span></button>
+            <p class="enl__alt"><span data-c="enlist.page.forumFallback"></span> <button type="button" class="enl__link" id="gen" aria-controls="fallback" data-c="enlist.page.forumFallbackCta"></button></p>
+            <button class="btn btn--dark" type="submit" id="next"><span id="next-label"></span> <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- success -->
+      <div class="doc__bd enl__done" id="done" hidden>
+        <h3 class="enl__h" id="done-h" tabindex="-1" data-c="enlist.page.success.heading"></h3>
+        <p id="done-body"></p>
+        <p data-c="enlist.page.success.next"></p>
+        <a class="btn btn--dark" data-link="discord" href="#" target="_blank" rel="noopener">Discord <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <!-- forum route: generate, copy, paste into a new thread -->
+      <div class="enl__fallback" id="fallback" hidden>
+        <p class="form__msg" id="msg" role="status" aria-live="polite"></p>
+        <pre class="output is-open" id="out" aria-label="Generated application" tabindex="0"></pre>
+        <div class="form__actions">
+          <button class="btn btn--dark btn--sm" id="copy" type="button">Copy to clipboard</button>
+          <a class="btn btn--paper btn--sm" data-link="forum" href="#" target="_blank" rel="noopener">Open the forum <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="stamp" id="stamp" aria-hidden="true"><b>UNDER<br>REVIEW</b><small>CZERKA CORP</small></div>
+    </section>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages/enlist.js"></script>
+</body>
+</html>

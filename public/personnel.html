@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnel — Czerka Corporation</title>
+<meta name="description" content="Find a Czerka Corporation contractor on SWG Restoration: crafters, pilots and fighters who chose to list their dossier.">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/czerka.css">
+<link rel="stylesheet" href="assets/pages/personnel.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="dir">
+  <details class="dir__filters" id="filters" open>
+    <summary class="dir__filters-hd">
+      <h2 class="dir__filters-title" id="f-title"></h2>
+      <span class="meta dir__filters-n" id="f-active-n"></span>
+    </summary>
+    <form class="dir__filters-bd" id="f-form" aria-labelledby="f-title">
+      <button type="button" class="link-arrow dir__clear" id="f-clear"></button>
+      <div id="f-groups"></div>
+      <p class="dir__note" id="f-note"></p>
+    </form>
+  </details>
+
+  <section class="dir__main" aria-labelledby="dir-title">
+    <div class="dir__head">
+      <div>
+        <p class="eyebrow" id="dir-eyebrow"></p>
+        <h1 class="h1" id="dir-title" data-aure-sub></h1>
+      </div>
+      <p class="meta dir__total" id="dir-total"></p>
+    </div>
+
+    <form class="dir__search" id="search-form" role="search">
+      <label class="vh" for="q" id="q-label"></label>
+      <input class="input" id="q" name="q" type="search" autocomplete="off" maxlength="40">
+      <span class="meta dir__enter" aria-hidden="true">Enter ↵</span>
+    </form>
+
+    <div class="dir__active" id="active" hidden>
+      <span class="meta" id="active-label"></span>
+      <ul class="dir__tags" id="active-tags"></ul>
+    </div>
+
+    <section class="dir__board" aria-labelledby="board-title">
+      <h2 class="meta dir__board-title" id="board-title"></h2>
+      <ul class="dir__board-list" id="board"></ul>
+    </section>
+
+    <p class="vh" id="results-status" role="status" aria-live="polite"></p>
+    <div id="results" aria-busy="true"></div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages/personnel.js"></script>
+</body>
+</html>

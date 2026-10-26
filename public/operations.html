@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations — Czerka Corporation</title>
+<meta name="description" content="Czerka Corporation's weekly operations roster on SWG Restoration. Nothing is mandatory; everything runs whether you show or not.">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/czerka.css">
+<link rel="stylesheet" href="assets/pages/operations.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="roster">
+  <section class="roster__main" aria-labelledby="roster-title">
+    <div class="roster__head">
+      <div>
+        <p class="eyebrow" data-c="ops.eyebrow"></p>
+        <h1 class="h1" id="roster-title" data-aure-sub data-c="ops.heading"></h1>
+        <p class="lede" data-c="ops.note"></p>
+      </div>
+      <div class="roster__tools">
+        <div class="seg" role="group" aria-label="Time zone">
+          <button type="button" class="seg__btn" data-tz="et" aria-pressed="true" data-c="ops.tzLong"></button>
+          <button type="button" class="seg__btn" data-tz="local" aria-pressed="false" id="tz-local"></button>
+        </div>
+        <div class="seg" role="group" aria-label="Layout">
+          <button type="button" class="seg__btn" data-view="week" aria-pressed="true" id="v-week"></button>
+          <button type="button" class="seg__btn" data-view="list" aria-pressed="false" id="v-list"></button>
+        </div>
+      </div>
+    </div>
+
+    <p class="roster__live" id="live-note" role="status" hidden></p>
+
+    <div id="roster-body" aria-live="polite"></div>
+
+    <div class="roster__foot">
+      <p class="meta" id="week-label"></p>
+      <p class="roster__legend meta" aria-hidden="true">
+        <span class="lg lg--featured" id="lg-featured"></span><span class="lg lg--standing" id="lg-standing"></span>
+      </p>
+      <p class="roster__nav">
+        <button type="button" class="link-arrow" id="wk-prev"></button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="link-arrow" id="wk-next"></button>
+      </p>
+    </div>
+  </section>
+
+  <aside class="opd" id="op-detail" aria-labelledby="opd-title"></aside>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages/operations.js"></script>
+</body>
+</html>
