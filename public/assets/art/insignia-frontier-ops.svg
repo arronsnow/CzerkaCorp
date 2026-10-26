@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Frontier Ops division insignia</title>
+<path fill="#131920" stroke="#26303A" stroke-width="2" d="M22 4H98L116 22V98L98 116H22L4 98V22Z"/>
+<path fill="none" stroke="#D9A441" stroke-opacity=".45" d="M24 10H96L110 24V96L96 110H24L10 96V24Z"/>
+<g fill="#D9A441"><rect x="42" y="102" width="4" height="6"/><rect x="50" y="102" width="4" height="6"/><rect x="58" y="102" width="4" height="6"/><rect x="66" y="102" width="4" height="6"/><rect x="74" y="102" width="4" height="6"/></g>
+<ellipse cx="60" cy="58" rx="40" ry="14" fill="none" stroke="#D9A441" stroke-width="2" stroke-dasharray="3 5" transform="rotate(-18 60 58)"/><path fill="#FFCC33" d="M60 22L70 60L90 76L66 72L60 86L54 72L30 76L50 60Z"/><path fill="#131920" d="M60 40L64 62H56Z"/><circle cx="60" cy="76" r="3" fill="#B51F29"/>
+</svg>

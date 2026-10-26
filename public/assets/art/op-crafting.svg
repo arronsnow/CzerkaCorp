@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" role="img" aria-labelledby="t"><title id="t">Crafting clinic</title>
+<rect width="560" height="240" fill="#131920"/>
+<g fill="none" stroke="#26303A"><path d="M0 170H560M0 196H560M0 228H560"/><path d="M280 150L-60 240M280 150L80 240M280 150L200 240M280 150L360 240M280 150L480 240M280 150L620 240"/></g>
+<g stroke="#3A4741" stroke-width="2" stroke-linejoin="round"><path fill="#1E2826" d="M180 176H380L364 140H196Z"/><path fill="#26302D" d="M220 140V80H340V140Z"/><path fill="#1A2321" d="M236 96H324V128H236Z"/></g><g fill="none" stroke="#FFCC33" stroke-width="2.5" stroke-linecap="round"><circle cx="280" cy="112" r="10"/><path d="M280 96V100M280 124V128M264 112H268M292 112H296"/></g><g fill="none" stroke="#D9A441" stroke-dasharray="2 5" opacity=".7"><path d="M120 60H220M340 60H440M120 60V140M440 60V140"/></g><g fill="#D9A441"><rect x="110" y="140" width="20" height="20"/><rect x="430" y="140" width="20" height="20"/></g><rect x="274" y="176" width="12" height="6" fill="#B51F29"/>
+</svg>

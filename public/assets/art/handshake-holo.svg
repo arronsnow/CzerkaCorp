@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="t">
+  <title id="t">Holographic handshake</title>
+  <defs>
+    <radialGradient id="core" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#68C9E3" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#68C9E3" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="2" fill="#68C9E3" fill-opacity=".14"/>
+    </pattern>
+    <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- projection sphere -->
+  <g id="globe" fill="none" stroke="#68C9E3" stroke-opacity=".28">
+    <circle cx="300" cy="300" r="280"/>
+    <circle cx="300" cy="300" r="220" stroke-dasharray="2 6"/>
+    <circle cx="300" cy="300" r="150"/>
+    <ellipse cx="300" cy="300" rx="280" ry="70"/>
+    <ellipse cx="300" cy="300" rx="70" ry="280"/>
+  </g>
+  <circle cx="300" cy="300" r="200" fill="url(#core)"/>
+
+  <!-- progress arc for the sign-in handshake state -->
+  <path id="handshake-arc" fill="none" stroke="#D9A441" stroke-width="3" d="M300 60A240 240 0 0 1 510 185"/>
+
+  <!-- clasped hands -->
+  <g id="hands" transform="translate(300 300) scale(1.15) translate(-300 -320)" filter="url(#bloom)" fill="url(#scan)" stroke="#68C9E3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- left forearm and cuff -->
+    <path d="M70 380L200 312L226 352L96 420Z"/>
+    <path d="M196 304L232 284L262 334L226 356Z"/>
+    <!-- right forearm and cuff -->
+    <path d="M530 380L400 312L374 352L504 420Z"/>
+    <path d="M404 304L368 284L338 334L374 356Z"/>
+    <!-- left palm reaching under -->
+    <path d="M232 290L330 268C352 264 368 278 368 296L368 312C368 326 356 336 340 336L262 336Z"/>
+    <!-- right hand fingers wrapping over -->
+    <path d="M368 286L280 262C266 258 256 268 260 280L264 290"/>
+    <path d="M368 302L270 286C256 284 248 296 254 308L258 314"/>
+    <path d="M362 318L278 310C264 310 258 322 264 332L268 336"/>
+    <!-- left thumb over the top -->
+    <path d="M262 290L300 248C310 238 326 242 326 256L320 276"/>
+  </g>
+</svg>

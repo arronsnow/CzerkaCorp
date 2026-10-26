@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Security division insignia</title>
+<path fill="#131920" stroke="#26303A" stroke-width="2" d="M22 4H98L116 22V98L98 116H22L4 98V22Z"/>
+<path fill="none" stroke="#D9A441" stroke-opacity=".45" d="M24 10H96L110 24V96L96 110H24L10 96V24Z"/>
+<g fill="#D9A441"><rect x="54" y="102" width="4" height="6"/><rect x="62" y="102" width="4" height="6"/></g>
+<path fill="none" stroke="#FFCC33" stroke-width="3.5" stroke-linejoin="round" d="M60 22L88 32V58C88 76 76 88 60 96C44 88 32 76 32 58V32Z"/><path fill="#FFCC33" d="M44 46L60 56L76 46V56L60 66L44 56ZM44 62L60 72L76 62V70L60 80L44 70Z"/><rect x="56" y="32" width="8" height="8" fill="#B51F29"/>
+</svg>
