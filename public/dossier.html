@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personnel dossier — Czerka Corporation</title>
+<meta name="description" content="A Czerka Corporation personnel dossier: characters, professions and service history the member chose to share.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/czerka.css">
+<link rel="stylesheet" href="assets/pages/dossier.css">
+</head>
+<body data-page="dossier">
+
+<div id="site-header"></div>
+
+<main id="main" tabindex="-1" class="dos">
+  <div class="dos__bar">
+    <nav class="dos__crumbs" aria-label="Breadcrumb"><ol id="crumbs"></ol></nav>
+    <div class="dos__actions" id="actions"></div>
+  </div>
+  <p class="vh" id="dos-status" role="status" aria-live="polite"></p>
+  <div class="dos__grid" id="dossier" aria-busy="true">
+    <div class="dos__plate skeleton" aria-hidden="true"></div>
+    <div class="dos__chars"><div class="skeleton dos__sk"></div></div>
+    <div class="dos__file"><div class="skeleton dos__sk"></div></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="content.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/pages/dossier.js"></script>
+</body>
+</html>
