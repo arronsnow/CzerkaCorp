@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Czerka Network</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D130F">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/czerka.css">
+<link rel="stylesheet" href="../assets/pages/network.css">
+</head>
+<body class="net-dash">
+<a class="skip" href="#main" data-c="nav.skip"></a>
+<div class="band" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="mark" data-page="index.html" aria-label="Czerka Corporation, public site">
+      <img src="../assets/czerka-mark.png" alt="" width="387" height="258">
+      <span><span class="mark__name mark__long">Czerka Corporation</span>
+      <span class="mark__name mark__short" data-c="site.shortName"></span>
+      <span class="mark__sub" data-c="network.name"></span></span>
+    </a>
+    <nav class="nav nd__nav" id="nd-nav" aria-label="Network"></nav>
+    <div class="topbar__tools">
+      <button class="aure-toggle" type="button" aria-pressed="false" data-aure-toggle><span class="led" aria-hidden="true"></span><span data-c="aurebesh.label"></span></button>
+      <a class="btn btn--ghost btn--sm nd__notices-btn" href="#nd-notices" id="nd-notices-btn" hidden></a>
+      <div class="nd__who" id="nd-who"></div>
+    </div>
+  </div>
+  <nav class="nd__subnav" id="nd-subnav" aria-label="Network (compact)"></nav>
+</header>
+
+<main id="main" tabindex="-1" class="nd wrap" aria-busy="true">
+  <div class="nd__head">
+    <div>
+      <p class="eyebrow" id="nd-eyebrow"></p>
+      <h1 class="nd__hello" id="nd-hello"></h1>
+    </div>
+    <p class="meta nd__clock" id="nd-clock"></p>
+  </div>
+
+  <div id="nd-banner"></div>
+
+  <div class="nd__grid" id="nd-grid">
+    <div class="nd__col">
+      <section class="panel nd__next" aria-labelledby="nd-next-t">
+        <div class="panel__hd"><h2 id="nd-next-t"></h2><span class="meta" id="nd-next-meta"></span></div>
+        <div id="nd-next"><div class="skeleton nd__sk"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="nd-week-t">
+        <div class="panel__hd"><h2 id="nd-week-t"></h2><a class="link-arrow" data-page="operations.html" id="nd-week-all"></a></div>
+        <div id="nd-week"><div class="skeleton nd__sk"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="nd-chars-t">
+        <div class="panel__hd"><h2 id="nd-chars-t"></h2><span class="meta" id="nd-chars-meta"></span></div>
+        <div id="nd-chars"><div class="skeleton nd__sk"></div></div>
+      </section>
+    </div>
+
+    <div class="nd__col">
+      <section class="panel" id="nd-notices" tabindex="-1" aria-labelledby="nd-notices-t">
+        <div class="panel__hd"><h2 id="nd-notices-t"></h2><span class="meta" id="nd-notices-meta"></span></div>
+        <div id="nd-notice-list"><div class="skeleton nd__sk"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="nd-orders-t" id="nd-orders-panel">
+        <div class="panel__hd"><h2 id="nd-orders-t"></h2><span class="meta" id="nd-orders-meta"></span></div>
+        <div id="nd-orders"><div class="skeleton nd__sk"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="nd-record-t">
+        <div class="panel__hd"><h2 id="nd-record-t"></h2><span class="meta" id="nd-record-meta"></span></div>
+        <div id="nd-record"><div class="skeleton nd__sk"></div></div>
+      </section>
+    </div>
+
+    <aside class="nd__col nd__side" aria-label="Your account">
+      <section class="panel" aria-labelledby="nd-dossier-t">
+        <div class="panel__hd"><h2 id="nd-dossier-t"></h2><span id="nd-dossier-vis"></span></div>
+        <div id="nd-dossier"><div class="skeleton nd__sk"></div></div>
+      </section>
+      <section class="panel" aria-labelledby="nd-discord-t">
+        <div class="panel__hd"><h2 id="nd-discord-t">Discord</h2><span class="meta" id="nd-discord-status"></span></div>
+        <div id="nd-discord"></div>
+      </section>
+    </aside>
+  </div>
+  <p class="vh" id="nd-live" role="status" aria-live="polite"></p>
+</main>
+
+<dialog class="dialog nd__dialog" id="nd-char-dialog" aria-labelledby="nd-dlg-t">
+  <form method="dialog" id="nd-char-form">
+    <div class="dialog__hd"><h2 class="h3" id="nd-dlg-t"></h2></div>
+    <div class="dialog__bd">
+      <div class="field">
+        <label for="nd-dlg-char" id="nd-dlg-l"></label>
+        <select class="select" id="nd-dlg-char"></select>
+      </div>
+    </div>
+    <div class="dialog__ft">
+      <button class="btn btn--ghost" value="cancel" id="nd-dlg-cancel"></button>
+      <button class="btn btn--primary" value="save" id="nd-dlg-save"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="site-footer"></div>
+
+<script src="../content.js"></script>
+<script src="../assets/api.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/pages/network.js"></script>
+</body>
+</html>
