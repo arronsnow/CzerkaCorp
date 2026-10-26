@@ -1,59 +1,43 @@
-// Zero-dependency static server for public/ (local preview only).
-// shortcut: serves pages only, no /api — switch "dev" to `wrangler dev` once the Worker lands.
-import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
-import { extname, join, resolve, sep } from "node:path";
+// One-command local stack: local D1 migrations + dev seed, then `wrangler dev` serving
+// public/ and /api/* from http://localhost:8788. Works on Windows and Linux (no shell).
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = resolve(fileURLToPath(new URL("../public", import.meta.url)));
-const PORT = Number(process.env.PORT) || 8788;
-const TYPES = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml",
-  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif",
-  ".gif": "image/gif", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".otf": "font/otf",
-  ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8", ".md": "text/plain; charset=utf-8", ".mp4": "video/mp4", ".webm": "video/webm"
-};
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+// bin/ is not in wrangler's "exports", so locate it next to package.json (which is exported).
+const WRANGLER = join(dirname(createRequire(import.meta.url).resolve("wrangler/package.json")), "bin", "wrangler.js");
+const env = { ...process.env, CI: "1" }; // CI=1: wrangler skips its interactive confirm prompts
 
-// Map a URL path to a file inside ROOT, or null if it escapes ROOT.
-export function resolvePath(urlPath) {
-  let p;
-  try { p = decodeURIComponent(urlPath.split("?")[0].split("#")[0]); } catch { return null; }
-  if (p.includes("\0")) return null;
-  const file = resolve(join(ROOT, p));
-  return file === ROOT || file.startsWith(ROOT + sep) ? file : null;
-}
-
-async function find(file) {
-  const s = await stat(file).catch(() => null);
-  if (s?.isFile()) return file;
-  if (s?.isDirectory()) return find(join(file, "index.html"));
-  return null;
-}
-
-const server = createServer(async (req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    res.writeHead(405, { Allow: "GET, HEAD" }).end();
-    return;
+function wrangler(args, opts = {}) {
+  const r = spawnSync(process.execPath, [WRANGLER, ...args], { cwd: ROOT, env, encoding: "utf8", stdio: opts.capture ? "pipe" : "inherit" });
+  if (r.status !== 0) {
+    if (opts.capture) process.stderr.write(r.stdout + r.stderr);
+    console.error(`\nwrangler ${args.join(" ")} failed (exit ${r.status}).`);
+    process.exit(r.status || 1);
   }
-  const target = resolvePath(new URL(req.url, "http://x").pathname);
-  const file = target && await find(target);
-  if (!file) {
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("404 Not Found");
-    return;
-  }
-  const body = await readFile(file);
-  res.writeHead(200, {
-    "Content-Type": TYPES[extname(file).toLowerCase()] || "application/octet-stream",
-    "Content-Length": body.length,
-    "Cache-Control": "no-cache",
-    "X-Content-Type-Options": "nosniff"
-  });
-  res.end(req.method === "HEAD" ? undefined : body);
-});
-
-// listen only when run directly, so resolvePath can be imported for a check
-if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()) {
-  server.listen(PORT, () => console.log(`Czerka dev server: http://localhost:${PORT}/  (serving ${ROOT})`));
+  return r.stdout;
 }
-export { server };
+
+// .dev.vars is gitignored; create it from the example with dev login on and a fresh local pepper.
+const vars = new URL("../.dev.vars", import.meta.url);
+if (!existsSync(vars)) {
+  const example = readFileSync(new URL("../.dev.vars.example", import.meta.url), "utf8");
+  writeFileSync(vars, example.replace(/^SESSION_PEPPER=.*$/m, `SESSION_PEPPER=${randomBytes(48).toString("base64")}`));
+  console.log("Created .dev.vars from .dev.vars.example (DEV_AUTH=1, placeholder Discord values).");
+}
+
+wrangler(["d1", "migrations", "apply", "czerka", "--local"]);
+
+const out = wrangler(["d1", "execute", "czerka", "--local", "--json", "--command", "SELECT COUNT(*) AS n FROM members"], { capture: true });
+if (JSON.parse(out)[0].results[0].n === 0) {
+  console.log("Local D1 is empty: loading worker/seed.dev.sql");
+  wrangler(["d1", "execute", "czerka", "--local", "--file", "worker/seed.dev.sql"]);
+}
+
+const dev = spawn(process.execPath, [WRANGLER, "dev", "--port", "8788", ...process.argv.slice(2)], { cwd: ROOT, stdio: "inherit" });
+dev.on("exit", (code) => process.exit(code ?? 0));
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => dev.kill(sig));
