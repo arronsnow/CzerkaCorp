@@ -214,3 +214,22 @@ test("orders: create, claim race, transitions", { skip }, async () => {
   assert.deepEqual(open.map((o) => o.status).sort(), ["claimed", "open"]);
   assert.equal((await call("/api/orders?status=bogus", { headers: a })).status, 400);
 });
+
+test("orders: a stale claimant cannot complete an order released and reclaimed meanwhile", { skip }, async () => {
+  const { call, as, db, env } = await setup();
+  const b = await as(4);
+  const order = await (await call("/api/orders", { method: "POST", headers: await as(3), body: { item: "Stim pack B" } })).json();
+  await call(`/api/orders/${order.id}/claim`, { method: "POST", headers: b });
+  // After B's PUT reads the order, B releases it and member 5 reclaims it before B's write lands.
+  const prepare = env.DB.prepare;
+  env.DB.prepare = (sql) => {
+    if (sql.startsWith("UPDATE member_orders SET status = ?")) {
+      env.DB.prepare = prepare;
+      db.prepare("UPDATE member_orders SET status = 'claimed', claimed_by = 5 WHERE id = ?").run(order.id);
+    }
+    return prepare(sql);
+  };
+  const res = await call(`/api/orders/${order.id}`, { method: "PUT", headers: b, body: { status: "done" } });
+  assert.equal(res.status, 409);
+  assert.deepEqual({ ...db.prepare("SELECT status, claimed_by FROM member_orders WHERE id = ?").get(order.id) }, { status: "claimed", claimed_by: 5 });
+});

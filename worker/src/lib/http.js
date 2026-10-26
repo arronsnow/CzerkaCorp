@@ -33,10 +33,27 @@ export function errorResponse(status, code, message, details, headers) {
 
 // Parse a JSON object body. 413 over 16 KB, 400 on malformed JSON or a non-object.
 export async function readJson(request) {
-  const text = await request.text();
-  if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {
-    throw new HttpError(413, "TOO_LARGE", "Request body exceeds 16 KB.");
+  const tooLarge = () => new HttpError(413, "TOO_LARGE", "Request body exceeds 16 KB.");
+  // Count bytes while streaming and cancel past the cap, so an oversized body is never fully buffered.
+  const chunks = [];
+  let size = 0;
+  if (request.body) {
+    const reader = request.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+        throw tooLarge();
+      }
+      chunks.push(value);
+    }
   }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) { bytes.set(c, at); at += c.byteLength; }
+  const text = new TextDecoder().decode(bytes);
   let body;
   try { body = JSON.parse(text); } catch {
     throw new HttpError(400, "BAD_REQUEST", "Malformed JSON.");

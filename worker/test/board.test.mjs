@@ -220,6 +220,8 @@ test("approve: default mentor = division lead, dossier, allow-listed roles, audi
   assert.equal(m.rank, "associate");
   assert.equal(m.mentor_member_id, 2);
   assert.ok(m.joined_at);
+  // The applicant signed in first, so the dossier existed; the form character is still added as primary.
+  assert.deepEqual({ ...db.prepare("SELECT name, is_primary FROM characters WHERE member_id = 9").get() }, { name: "Rook Tallin", is_primary: 1 });
   assert.equal(db.prepare("SELECT ip_hash FROM applications WHERE id = ?").get(id).ip_hash, null);
 
   const audit = db.prepare("SELECT action, actor_member_id, target_id, detail FROM audit_log WHERE id > 1 ORDER BY id").all();
@@ -254,6 +256,19 @@ test("approve creates a new dossier with primary character when the applicant ne
   const ch = db.prepare("SELECT name, is_primary FROM characters WHERE member_id = ?").get(out.dossier.memberId);
   assert.equal(ch.name, "Rook Tallin");
   assert.equal(ch.is_primary, 1);
+});
+
+test("approve keeps an existing member's characters and primary selection", { skip }, async () => {
+  const ctx = await setup();
+  const { call, as, db } = ctx;
+  const id = await submitWithDiscord(ctx);
+  db.prepare("INSERT INTO characters (member_id, game, server, name, is_primary) VALUES (9, 'swg-restoration', 'Restoration III', 'Old Main', 1)").run();
+  const res = await call(`/api/board/applications/${id}/decision`, {
+    method: "POST", headers: await as(1), body: { decision: "approve", startingRank: "associate", createDossier: true },
+  });
+  assert.equal(res.status, 200);
+  const rows = db.prepare("SELECT name, is_primary FROM characters WHERE member_id = 9 ORDER BY id").all().map((r) => ({ ...r }));
+  assert.deepEqual(rows, [{ name: "Old Main", is_primary: 1 }, { name: "Rook Tallin", is_primary: 0 }]);
 });
 
 test("Discord failure keeps the decision and audits role_grant_failed", { skip }, async () => {
