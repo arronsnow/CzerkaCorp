@@ -1,0 +1,16 @@
+# Copy to .dev.vars (gitignored) for `wrangler dev`. Placeholders only — never commit real values.
+APP_URL=http://localhost:8788
+API_URL=http://localhost:8788
+CORS_ORIGINS=http://localhost:8788,http://127.0.0.1:8788,http://localhost:8787,http://127.0.0.1:8787
+
+# >= 32 random chars, e.g. `openssl rand -base64 48`. Rotating it signs everyone out.
+SESSION_PEPPER=replace-with-at-least-32-random-characters
+
+# Enables POST /api/auth/dev-login on localhost only (signs in as seeded dev-<role> members).
+DEV_AUTH=1
+
+# Only needed to test real Discord sign-in locally (add http://localhost:8788/api/auth/callback as a redirect in the Discord app).
+DISCORD_CLIENT_ID=
+DISCORD_CLIENT_SECRET=
+DISCORD_GUILD_ID=
+DISCORD_BOT_TOKEN=

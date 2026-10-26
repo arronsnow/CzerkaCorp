@@ -1,0 +1,53 @@
+# Czerka Network API (docs/ARCHITECTURE.md). The public site stays on GitHub Pages;
+# this Worker serves only /api/* on api.czerkacorp.org.
+name = "czerka-api"
+main = "worker/src/index.js"
+compatibility_date = "2026-08-01"
+
+# Local dev only: `wrangler dev` serves ./public and /api/* from one origin (no CORS, no cookie domain).
+# index.js passes non-/api requests to ASSETS only on localhost/127.0.0.1; elsewhere they get 404.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[dev]
+port = 8788
+
+# Create once, then paste the id it prints:
+#   npx wrangler d1 create czerka
+# Apply the schema:   npx wrangler d1 migrations apply czerka [--local|--remote]
+# Dev seed (local):   npx wrangler d1 execute czerka --local --file worker/seed.dev.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "czerka"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "worker/migrations"
+
+# Production route. Uncomment once api.czerkacorp.org exists in the czerkacorp.org zone
+# (a proxied DNS record, e.g. AAAA 100:: , is enough for a Worker route):
+# [[routes]]
+# pattern = "api.czerkacorp.org/*"
+# zone_name = "czerkacorp.org"
+
+# ---------------------------------------------------------------
+# PUBLIC values only. Local overrides go in .dev.vars (see .dev.vars.example).
+# SECRETS — never here. Set with:
+#   npx wrangler secret put DISCORD_CLIENT_SECRET
+#   npx wrangler secret put DISCORD_BOT_TOKEN
+#   npx wrangler secret put SESSION_PEPPER      <- openssl rand -base64 48
+# DEV_AUTH must never be set here or as a production secret.
+# ---------------------------------------------------------------
+[vars]
+APP_URL = "https://czerkacorp.org"
+API_URL = "https://api.czerkacorp.org"
+CORS_ORIGINS = "https://czerkacorp.org,https://www.czerkacorp.org"
+DISCORD_CLIENT_ID = ""
+DISCORD_GUILD_ID = ""
+# Comma-separated Discord role ids; the highest matching role wins.
+DISCORD_ROLE_APPLICANT = ""
+DISCORD_ROLE_MEMBER = ""
+DISCORD_ROLE_LEAD = ""
+DISCORD_ROLE_DIRECTOR = ""
+# Optional: acquisitions:ID,security:ID,logistics:ID,prospecting:ID,frontier_ops:ID
+DISCORD_DIVISION_ROLES = ""
