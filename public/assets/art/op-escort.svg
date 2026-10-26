@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" role="img" aria-labelledby="t"><title id="t">Convoy escort</title>
+<rect width="560" height="240" fill="#131920"/>
+<g fill="none" stroke="#26303A"><path d="M0 170H560M0 196H560M0 228H560"/><path d="M280 150L-60 240M280 150L80 240M280 150L200 240M280 150L360 240M280 150L480 240M280 150L620 240"/></g>
+<path fill="none" stroke="#D9A441" stroke-dasharray="2 8" opacity=".5" d="M40 150C160 120 300 100 520 90"/><g stroke="#46534D" stroke-width="2" stroke-linejoin="round"><path fill="#26302D" d="M170 132L330 112L360 122L330 136Z"/><path fill="#1E2826" d="M196 124h60v-8h-60Z"/><path fill="#26302D" d="M380 74L420 70L428 76L418 80Z"/><path fill="#26302D" d="M392 150L432 146L440 152L430 156Z"/><path fill="#26302D" d="M110 98L150 94L158 100L148 104Z"/></g><g fill="#FFCC33"><circle cx="360" cy="122" r="3"/><circle cx="428" cy="76" r="2.5"/><circle cx="440" cy="152" r="2.5"/><circle cx="158" cy="100" r="2.5"/></g><circle cx="170" cy="132" r="3" fill="#B51F29"/><g fill="none" stroke="#D9A441" opacity=".7"><path d="M400 58h-8v8M440 58h8v8M400 92h-8v-8M440 92h8v-8"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Prospecting division insignia</title>
+<path fill="#131920" stroke="#26303A" stroke-width="2" d="M22 4H98L116 22V98L98 116H22L4 98V22Z"/>
+<path fill="none" stroke="#D9A441" stroke-opacity=".45" d="M24 10H96L110 24V96L96 110H24L10 96V24Z"/>
+<g fill="#D9A441"><rect x="46" y="102" width="4" height="6"/><rect x="54" y="102" width="4" height="6"/><rect x="62" y="102" width="4" height="6"/><rect x="70" y="102" width="4" height="6"/></g>
+<g fill="none" stroke="#FFCC33" stroke-width="3" stroke-linecap="round"><path d="M30 44A34 34 0 0 1 90 44" opacity=".5"/><path d="M38 52A24 24 0 0 1 82 52" opacity=".75"/><path d="M46 60A14 14 0 0 1 74 60"/></g><path fill="#FFCC33" d="M50 66H70L66 78H54ZM55 80H65L60 96Z"/><rect x="44" y="62" width="32" height="4" fill="#D9A441"/><circle cx="60" cy="56" r="3" fill="#B51F29"/>
+</svg>

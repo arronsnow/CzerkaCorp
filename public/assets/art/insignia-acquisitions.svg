@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Acquisitions division insignia</title>
+<path fill="#131920" stroke="#26303A" stroke-width="2" d="M22 4H98L116 22V98L98 116H22L4 98V22Z"/>
+<path fill="none" stroke="#D9A441" stroke-opacity=".45" d="M24 10H96L110 24V96L96 110H24L10 96V24Z"/>
+<g fill="#D9A441"><rect x="58" y="102" width="4" height="6"/></g>
+<g fill="none" stroke="#FFCC33" stroke-width="3"><circle cx="60" cy="56" r="30"/><path d="M60 18V32M60 80V94M22 56H36M84 56H98"/></g><path fill="#FFCC33" d="M60 38L76 56L60 74L44 56Z"/><path fill="#131920" d="M60 46L68 56L60 66L52 56Z"/><circle cx="60" cy="56" r="3" fill="#B51F29"/>
+</svg>
