@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t"><title id="t">Logistics division insignia</title>
+<path fill="#131920" stroke="#26303A" stroke-width="2" d="M22 4H98L116 22V98L98 116H22L4 98V22Z"/>
+<path fill="none" stroke="#D9A441" stroke-opacity=".45" d="M24 10H96L110 24V96L96 110H24L10 96V24Z"/>
+<g fill="#D9A441"><rect x="50" y="102" width="4" height="6"/><rect x="58" y="102" width="4" height="6"/><rect x="66" y="102" width="4" height="6"/></g>
+<g transform="translate(60 56)"><path fill="#FFCC33" d="M-5-34H5L7-26 14-23 21-28 28-21 23-14 26-7 34-5V5L26 7 23 14 28 21 21 28 14 23 7 26 5 34H-5L-7 26-14 23-21 28-28 21-23 14-26 7-34 5V-5L-26-7-23-14-28-21-21-28-14-23-7-26Z"/><circle r="18" fill="#131920"/><rect x="-11" y="-11" width="22" height="22" fill="none" stroke="#FFCC33" stroke-width="3"/><path stroke="#FFCC33" stroke-width="2" d="M-11 0H11M0-11V11"/><circle r="2.5" fill="#B51F29"/></g>
+</svg>

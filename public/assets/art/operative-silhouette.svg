@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 900" role="img" aria-labelledby="t">
+  <title id="t">Czerka operative silhouette</title>
+  <defs>
+    <linearGradient id="armour" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E2826"/>
+      <stop offset="1" stop-color="#121917"/>
+    </linearGradient>
+    <linearGradient id="fadeOut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".7" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="feet"><rect width="560" height="900" fill="url(#fadeOut)"/></mask>
+    <mask id="czkCut"><rect width="387" height="258" fill="#fff"/><ellipse cx="205" cy="129" rx="140" ry="64" fill="#000"/></mask>
+    <symbol id="czk" viewBox="0 0 387 258">
+      <circle cx="108" cy="129" r="121" fill="none" stroke="#FFCC33" stroke-width="13"/>
+      <ellipse cx="240" cy="129" rx="147" ry="112" fill="#FFCC33" mask="url(#czkCut)"/>
+      <path fill="#FFCC33" d="M14 94C110 102 200 114 286 127L14 124ZM14 164C110 156 200 144 286 131L14 134Z"/>
+    </symbol>
+  </defs>
+
+  <!-- targeting halo; hide with #halo{display:none} if the page draws its own -->
+  <g id="halo" fill="none" stroke="#46534D" opacity=".5">
+    <circle cx="280" cy="470" r="240"/>
+    <circle cx="280" cy="470" r="200" stroke-dasharray="2 8"/>
+    <path d="M280 210V250M280 690V730M20 470H60M500 470H540"/>
+    <path stroke="#D9A441" stroke-width="2" opacity=".7" d="M410 270A240 240 0 0 1 505 390"/>
+  </g>
+
+  <g mask="url(#feet)" stroke="#3A4741" stroke-width="2" stroke-linejoin="round">
+    <!-- torso -->
+    <path fill="url(#armour)" d="M184 900V720C184 660 224 620 280 620C336 620 376 660 376 720V900Z"/>
+    <!-- shoulder plates -->
+    <path fill="#161E1C" d="M120 790L180 708L204 744L148 900H112Z"/>
+    <path fill="#161E1C" d="M440 790L380 708L356 744L412 900H448Z"/>
+    <!-- collar -->
+    <path fill="#1A2321" d="M246 560H314L326 610H234Z"/>
+    <!-- helmet -->
+    <path id="helmet" fill="url(#armour)" d="M280 336C318 336 336 372 336 420V500C336 540 312 572 280 572C248 572 224 540 224 500V420C224 372 242 336 280 336Z"/>
+    <path fill="none" d="M280 500V552"/>
+  </g>
+
+  <!-- visor and markings -->
+  <path id="visor" fill="#FFCC33" d="M246 446H314L304 476H256Z"/>
+  <path fill="none" stroke="#D9A441" stroke-width="3" opacity=".75" d="M234 724H322M246 768H314"/>
+  <use href="#czk" xlink:href="#czk" x="252" y="674" width="56" height="38"/>
+</svg>
